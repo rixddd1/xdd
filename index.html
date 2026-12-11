@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0;-webkit-font-smoothing:antialiased}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Bakso Pak Darto</title>
+<meta name="description" content="Contoh website warung bakso untuk UMKM kuliner: menu digital dengan harga, keranjang pesanan, dan tombol pesan lewat WhatsApp yang menyusun pesanan otomatis. Tampilan hangat, ramah HP, mirip menu online atau toko WhatsApp. Cocok sebagai demo portofolio jasa pembuatan website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone-first single column menu, sticky category tabs, cart bar pinned to the bottom, order sheet slides up */
+:root{
+  --bg:#fbf8f4; --surface:#ffffff; --fg:#2a1d16; --muted:#7a6a5f; --line:#eadfd5;
+  --broth:#c9822b; --chili:#c8341f; --chili-ink:#ffffff; --leaf:#3f7d3a; --tint:#f5ebe0;
+  --wa:#1f9d55;
+  --display:"Rubik",system-ui,sans-serif; --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1a1410; --surface:#241c17; --fg:#f4ebe3; --muted:#b4a396; --line:#3a2e26;
+  --broth:#e3a04a; --chili:#e2533b; --chili-ink:#ffffff; --leaf:#7cba6f; --tint:#2e241d; --wa:#2fb86a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1410; --surface:#241c17; --fg:#f4ebe3; --muted:#b4a396; --line:#3a2e26;
+  --broth:#e3a04a; --chili:#e2533b; --chili-ink:#ffffff; --leaf:#7cba6f; --tint:#2e241d; --wa:#2fb86a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+
+.demo{background:var(--tint);color:var(--muted);font-size:12px;text-align:center;padding-block:6px}
+.demo b{color:var(--fg)}
+
+.hero{padding-block:28px 20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--broth);font-weight:700}
+.hero h1{font-size:clamp(34px,9vw,48px);font-weight:800;line-height:1;letter-spacing:-.01em;margin-top:6px}
+.hero h1 span{color:var(--chili)}
+.hero p{color:var(--muted);margin:10px 0 0;max-width:34ch}
+.bowl{width:104px;height:104px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--leaf)}
+.dot.closed{background:var(--chili)}
+
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:20px}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tab{flex:none;border:0;background:transparent;color:var(--muted);font-weight:600;padding:8px 14px;border-radius:999px}
+.tab[aria-current="true"]{background:var(--fg);color:var(--bg)}
+
+section.cat{padding-top:22px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 64px)}
+section.cat h2{font-size:20px;font-weight:700;margin-bottom:4px}
+section.cat .sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.thumb{width:64px;height:64px;border-radius:12px;background:var(--tint);display:grid;place-items:center}
+.thumb svg{width:48px;height:48px}
+.info{min-width:0}
+.info h3{font-size:16px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--chili);color:var(--chili-ink)}
+.tag.fav{background:var(--broth);color:#2a1d16}
+.info p{margin:2px 0 4px;color:var(--muted);font-size:13px}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.add{border:1.5px solid var(--chili);color:var(--chili);background:transparent;border-radius:10px;padding:7px 16px;font-weight:700}
+.step{display:flex;align-items:center;gap:4px;background:var(--chili);border-radius:10px;color:var(--chili-ink)}
+.step button{border:0;background:transparent;color:inherit;width:34px;height:34px;font-size:18px;font-weight:700}
+.step span{min-width:18px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+
+.info-block{margin-top:30px;padding-block:20px;border-top:1px solid var(--line);display:grid;gap:14px}
+.info-block h2{font-size:18px}
+.info-block dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.info-block dt{color:var(--muted)}
+.info-block dd{margin:0}
+footer{color:var(--muted);font-size:12px;padding-block:20px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-top:12px;background:linear-gradient(transparent,var(--bg) 30%)}
+.bar .wrap{display:flex}
+.bar button{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-radius:var(--r);background:var(--wa);color:#fff;padding:14px 18px;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.bar .count{background:rgba(255,255,255,.2);border-radius:8px;padding:2px 8px;font-size:13px;margin-right:6px}
+
+.sheet-bg{position:fixed;inset:0;background:rgba(20,12,8,.5);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding-block:20px calc(20px + env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-head h2{font-size:22px}
+.x{border:0;background:var(--tint);color:var(--fg);width:36px;height:36px;border-radius:50%;font-size:18px}
+.lines{list-style:none;margin:0;padding:0;border-bottom:1px dashed var(--line)}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding-block:6px;font-variant-numeric:tabular-nums}
+.lines li span:first-child{min-width:0}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding-block:10px 4px;font-family:var(--display)}
+form{display:grid;gap:12px;margin-top:12px}
+label{font-weight:600;font-size:13px;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:64px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-weight:600;cursor:pointer}
+.seg input:checked+label{border-color:var(--chili);background:var(--tint);color:var(--chili)}
+.seg input:focus-visible+label{outline:3px solid var(--broth)}
+.err{color:var(--chili);font-size:13px;margin:0}
+.send{border:0;border-radius:var(--r);background:var(--wa);color:#fff;padding:14px;font-weight:700;font-size:16px;text-align:center;text-decoration:none;display:block}
+.preview{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:13px;margin:0;font-family:var(--body)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:10px;padding:8px 14px;font-weight:600}
+.note{color:var(--muted);font-size:12px;margin:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bowl" viewBox="0 0 64 64">
+    <path d="M14 22c4-6 9-9 9-9M24 21c3-6 7-8 7-8" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
+    <ellipse cx="32" cy="32" rx="26" ry="7" fill="var(--broth)"/>
+    <circle cx="23" cy="30" r="6" fill="#8a5a3c"/><circle cx="35" cy="29" r="6.5" fill="#9b6646"/><circle cx="44" cy="32" r="5" fill="#7d4f33"/>
+    <circle cx="29" cy="34" r="1.6" fill="var(--leaf)"/><circle cx="40" cy="35" r="1.4" fill="var(--leaf)"/><circle cx="19" cy="34" r="1.2" fill="var(--leaf)"/>
+    <path d="M6 32h52c0 14-11 24-26 24S6 46 6 32z" fill="var(--chili)"/>
+    <path d="M14 40h36" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" opacity=".6"/>
+  </symbol>
+  <symbol id="glass" viewBox="0 0 64 64">
+    <path d="M18 14h28l-4 42H22z" fill="var(--broth)" opacity=".85"/>
+    <path d="M19.5 26h25" stroke="#fff" stroke-width="2" opacity=".5"/>
+    <rect x="26" y="20" width="6" height="6" rx="1" fill="#fff" opacity=".7"/><rect x="34" y="30" width="6" height="6" rx="1" fill="#fff" opacity=".7"/>
+    <path d="M38 6l-4 16" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="side" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="44" rx="24" ry="8" fill="var(--line)"/>
+    <path d="M14 40l8-16 10 8 8-14 10 22z" fill="var(--broth)"/>
+    <circle cx="26" cy="34" r="2" fill="#fff" opacity=".6"/><circle cx="40" cy="32" r="2" fill="#fff" opacity=".6"/>
+  </symbol>
+</svg>
+
+<div class="demo">Contoh demo &middot; <b>Bakso Pak Darto</b> adalah usaha fiktif untuk portofolio</div>
+
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow">Bakso urat sejak 1998</div>
+    <h1>Bakso <span>Pak Darto</span></h1>
+    <p>Kuah kaldu sapi dimasak 8 jam, bakso digiling sendiri tiap pagi. Pilih menu, pesanan langsung terkirim ke WhatsApp kami.</p>
+  </div>
+  <svg class="bowl" aria-hidden="true"><use href="#bowl"/></svg>
+</header>
+<div class="wrap meta">
+  <span class="chip"><span class="dot" id="openDot"></span><span id="openText">Buka 10.00–21.00</span></span>
+  <span class="chip">Jl. Melati No. 12, Sleman</span>
+  <span class="chip">Antar radius 3 km</span>
+</div>
+
+<nav class="tabs" aria-label="Kategori menu"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap" id="menu"></main>
+
+<div class="wrap">
+  <div class="info-block">
+    <h2>Info warung</h2>
+    <dl>
+      <dt>Jam buka</dt><dd>Setiap hari, 10.00–21.00 WIB (Jumat buka 13.00)</dd>
+      <dt>Alamat</dt><dd>Jl. Melati No. 12, Condongcatur, Sleman, Yogyakarta</dd>
+      <dt>WhatsApp</dt><dd>0812-3456-7890 (nomor contoh)</dd>
+      <dt>Pembayaran</dt><dd>Tunai, QRIS, transfer bank</dd>
+    </dl>
+  </div>
+  <footer>Demo website UMKM kuliner. Nama usaha, menu, harga, dan nomor WhatsApp di halaman ini hanya contoh.</footer>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap"><button type="button" id="openCart"><span><span class="count" id="barCount">0</span>Lihat pesanan</span><span id="barTotal">Rp0</span></button></div>
+</div>
+
+<div class="sheet-bg" id="sheetBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><h2 id="sheetTitle">Pesanan kamu</h2><button class="x" type="button" id="closeCart" aria-label="Tutup">✕</button></div>
+    <ul class="lines" id="lines"></ul>
+    <div class="total"><span>Total</span><span id="sheetTotal">Rp0</span></div>
+
+    <form id="orderForm" novalidate>
+      <label for="fName">Nama<input id="fName" autocomplete="name" placeholder="Contoh: Rina"></label>
+      <div>
+        <div style="font-weight:600;font-size:13px;margin-bottom:6px">Cara pesan</div>
+        <div class="seg">
+          <input type="radio" name="mode" id="mAntar" value="Diantar" checked><label for="mAntar">Diantar</label>
+          <input type="radio" name="mode" id="mAmbil" value="Ambil sendiri"><label for="mAmbil">Ambil</label>
+          <input type="radio" name="mode" id="mMakan" value="Makan di tempat"><label for="mMakan">Di tempat</label>
+        </div>
+      </div>
+      <label for="fAddr" id="addrWrap">Alamat antar<textarea id="fAddr" placeholder="Nama jalan, nomor rumah, patokan"></textarea></label>
+      <label for="fNote">Catatan (opsional)<input id="fNote" placeholder="Contoh: tidak pakai seledri, sambal dipisah"></label>
+      <p class="err" id="err" hidden></p>
+      <button class="send" type="submit">Kirim pesanan via WhatsApp</button>
+    </form>
+
+    <div id="done" hidden style="display:grid;gap:10px;margin-top:14px">
+      <div class="row"><strong>Pesan yang dikirim</strong><button class="ghost" type="button" id="copyBtn">Salin pesan</button></div>
+      <pre class="preview" id="preview"></pre>
+      <a class="send" id="waLink" href="#" target="_blank" rel="noopener">Buka WhatsApp</a>
+      <p class="note">Kalau WhatsApp tidak terbuka otomatis, salin pesan di atas lalu kirim ke 0812-3456-7890. Di demo ini nomornya hanya contoh.</p>
+      <button class="ghost" type="button" id="editBtn">Ubah pesanan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = "6281234567890"; // ganti dengan nomor WhatsApp warung (format 62...)
+const MENU = [
+  {cat:"Bakso", sub:"Semua porsi sudah termasuk mie kuning, bihun, dan sawi.", items:[
+    {id:"urat",  name:"Bakso Urat", desc:"5 butir bakso urat kenyal, kuah kaldu bening", price:18000, tag:"fav", icon:"bowl"},
+    {id:"halus", name:"Bakso Halus", desc:"6 butir bakso daging sapi halus", price:15000, icon:"bowl"},
+    {id:"telur", name:"Bakso Telur", desc:"Bakso besar isi telur ayam utuh + 3 bakso kecil", price:20000, icon:"bowl"},
+    {id:"mercon",name:"Bakso Mercon", desc:"Isi sambal rawit cincang, pedasnya meledak", price:22000, tag:"hot", icon:"bowl"},
+    {id:"beranak",name:"Bakso Beranak", desc:"Bakso jumbo berisi bakso-bakso kecil, cukup untuk berdua", price:30000, icon:"bowl"},
+  ]},
+  {cat:"Mie & Lainnya", sub:"", items:[
+    {id:"mieayam",name:"Mie Ayam Bakso", desc:"Mie ayam kecap + 2 bakso halus", price:20000, tag:"fav", icon:"bowl"},
+    {id:"bakar", name:"Bakso Bakar", desc:"3 tusuk, bumbu kecap pedas manis", price:15000, icon:"side"},
+    {id:"pangsit",name:"Pangsit Goreng", desc:"5 pcs, renyah, cocok buat cocolan kuah", price:10000, icon:"side"},
+    {id:"tahu", name:"Tahu Bakso", desc:"3 pcs tahu isi adonan bakso", price:9000, icon:"side"},
+  ]},
+  {cat:"Minuman", sub:"", items:[
+    {id:"esteh", name:"Es Teh Manis", desc:"Teh tubruk, gula batu", price:5000, icon:"glass"},
+    {id:"esjeruk",name:"Es Jeruk Peras", desc:"Jeruk peras segar", price:8000, icon:"glass"},
+    {id:"tehanget",name:"Teh Hangat", desc:"", price:4000, icon:"glass"},
+    {id:"air", name:"Air Mineral", desc:"Botol 600 ml", price:5000, icon:"glass"},
+  ]},
+];
+const ALL = MENU.flatMap(c=>c.items);
+const cart = {};
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const $ = id => document.getElementById(id);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+
+function renderMenu(){
+  $("tabs").innerHTML = MENU.map((c,i)=>`<button class="tab" type="button" data-target="${slug(c.cat)}" aria-current="${i===0}">${c.cat}</button>`).join("");
+  $("menu").innerHTML = MENU.map(c=>`
+    <section class="cat" id="${slug(c.cat)}">
+      <h2>${c.cat}</h2>${c.sub?`<p class="sub">${c.sub}</p>`:""}
+      ${c.items.map(it=>`
+        <div class="item">
+          <div class="thumb"><svg aria-hidden="true"><use href="#${it.icon}"/></svg></div>
+          <div class="info">
+            <h3>${it.name}${it.tag==="hot"?'<span class="tag">Pedas</span>':it.tag==="fav"?'<span class="tag fav">Favorit</span>':""}</h3>
+            ${it.desc?`<p>${it.desc}</p>`:""}
+            <div class="price">${rp(it.price)}</div>
+          </div>
+          <div id="ctl-${it.id}"></div>
+        </div>`).join("")}
+    </section>`).join("");
+  ALL.forEach(renderCtl);
+  document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+    $(t.dataset.target).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }));
+}
+function renderCtl(it){
+  const q = cart[it.id]||0, el = $("ctl-"+it.id);
+  el.innerHTML = q ? `<div class="step"><button type="button" aria-label="Kurangi ${it.name}" data-d="-1">−</button><span aria-live="polite">${q}</span><button type="button" aria-label="Tambah ${it.name}" data-d="1">+</button></div>`
+                   : `<button class="add" type="button" data-d="1" aria-label="Tambah ${it.name}">Tambah</button>`;
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>change(it.id,+b.dataset.d));
+}
+function change(id,d){
+  cart[id] = Math.max(0,(cart[id]||0)+d); if(!cart[id]) delete cart[id];
+  renderCtl(ALL.find(i=>i.id===id)); updateBar();
+}
+function totals(){
+  let n=0,t=0; for(const id in cart){const it=ALL.find(i=>i.id===id); n+=cart[id]; t+=cart[id]*it.price;} return {n,t};
+}
+function updateBar(){
+  const {n,t}=totals(); $("bar").hidden = n===0;
+  $("barCount").textContent=n; $("barTotal").textContent=rp(t);
+  if(!$("sheetBg").hidden) renderSheet();
+  if(n===0) closeSheet();
+}
+function renderSheet(){
+  $("lines").innerHTML = Object.keys(cart).map(id=>{const it=ALL.find(i=>i.id===id);return `<li><span>${cart[id]}× ${it.name}</span><span>${rp(cart[id]*it.price)}</span></li>`}).join("");
+  $("sheetTotal").textContent = rp(totals().t);
+}
+function openSheet(){ renderSheet(); $("sheetBg").hidden=false; $("orderForm").hidden=false; $("done").hidden=true; $("fName").focus(); }
+function closeSheet(){ $("sheetBg").hidden=true; }
+$("openCart").onclick=openSheet; $("closeCart").onclick=closeSheet;
+$("sheetBg").addEventListener("click",e=>{ if(e.target===$("sheetBg")) closeSheet(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
+
+function mode(){ return document.querySelector('input[name="mode"]:checked').value; }
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>{ $("addrWrap").hidden = mode()!=="Diantar"; }));
+
+function buildMessage(){
+  const lines = Object.keys(cart).map(id=>{const it=ALL.find(i=>i.id===id);return `• ${cart[id]}x ${it.name} = ${rp(cart[id]*it.price)}`});
+  let m = `Halo Bakso Pak Darto, saya mau pesan:\n\n${lines.join("\n")}\n\n*Total: ${rp(totals().t)}*\n\nNama: ${$("fName").value.trim()}\nCara pesan: ${mode()}`;
+  if(mode()==="Diantar") m += `\nAlamat: ${$("fAddr").value.trim()}`;
+  if($("fNote").value.trim()) m += `\nCatatan: ${$("fNote").value.trim()}`;
+  return m + `\n\nTerima kasih!`;
+}
+$("orderForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const err=[];
+  if(!$("fName").value.trim()) err.push("Isi nama dulu ya.");
+  if(mode()==="Diantar" && !$("fAddr").value.trim()) err.push("Isi alamat antar supaya kurir tahu tujuannya.");
+  if(err.length){ $("err").textContent=err.join(" "); $("err").hidden=false; return; }
+  $("err").hidden=true;
+  const msg = buildMessage();
+  $("preview").textContent = msg;
+  $("waLink").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  $("orderForm").hidden=true; $("done").hidden=false;
+});
+$("editBtn").onclick=()=>{ $("orderForm").hidden=false; $("done").hidden=true; };
+$("copyBtn").onclick=()=>{
+  const t=$("preview").textContent;
+  navigator.clipboard.writeText(t).then(()=>{$("copyBtn").textContent="Tersalin";setTimeout(()=>$("copyBtn").textContent="Salin pesan",1500)})
+  .catch(()=>{const r=document.createRange();r.selectNodeContents($("preview"));const s=getSelection();s.removeAllRanges();s.addRange(r);});
+};
+
+// status buka/tutup berdasarkan jam WIB
+(function(){
+  const now = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+  const h = now.getHours()+now.getMinutes()/60, fri = now.getDay()===5;
+  const open = h >= (fri?13:10) && h < 21;
+  $("openDot").classList.toggle("closed",!open);
+  $("openText").textContent = open ? `Buka sekarang · tutup 21.00` : `Tutup · buka ${fri?"13.00":"10.00"}`;
+})();
+
+// tab aktif mengikuti posisi gulir
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-current", t.dataset.target===e.target.id));
+}}),{rootMargin:"-40% 0px -55% 0px"});
+renderMenu();
+document.querySelectorAll("section.cat").forEach(s=>io.observe(s));
+
+// contoh isi keranjang supaya demo langsung terlihat
+change("urat",2); change("esteh",2);
+</script>
+</body>
+</html>
